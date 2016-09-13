@@ -2,4 +2,4 @@ The Definitions
 
 # Design Issues
 
-[WorksInstancesContentMediaCarrier]
+[WorkInstanceContentMediaCarrier]
