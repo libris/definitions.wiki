@@ -39,7 +39,12 @@ Are the (growing) set of specific carrier formats (eg. video cassette, vinyl rec
 
 It makes for some discrepancies in uniformity when data described using BF fails to fit into the existing five sublclasses, and you're left with another relation (bf:carrier) to fill in the gap.
 
-This leads us to wonder how the subclasses of bf:Instance relate to the expected values of bf:media and bf:carrier? We see it as sound and beneficial to allow for specific subclasses of bf:Instance to provide the information currently given with a bf:carrier link to (presumably) an RDA carrier term (from http://www.rdaregistry.info/termList/RDACarrierType/). (And similarly to "fold" bf:content into bf:Work.) When a cataloguer or user is confronted with an instance, its primary substance should be captured as a type, and not immediately be subjected to a fine-grained analysis of various type aspects. Unless there is some logically sound and intuitively explainable reason to do so. Is there?
+Specific problems:
+
+* There seem to be no appropriate subclass of bf:Instance for LP and CD albums. Unless bf:Print is applicable for more than stuff printed on paper?
+* Is a drawing done by hand just a bf:Instance, and a drawing made in a computer program a bf:Electronic resource? (Both presumably being bf:instanceOf [ a bf:StillImage ] .)
+
+This also make us wonder how the subclasses of bf:Instance relate to the expected values of bf:media and bf:carrier? We see it as sound and beneficial to allow for specific subclasses of bf:Instance to provide the information currently given with a bf:carrier link to (presumably) an RDA carrier term (from http://www.rdaregistry.info/termList/RDACarrierType/). (And similarly to "fold" bf:content into bf:Work.) When a cataloguer or user is confronted with an instance, its primary substance should be captured as a type, and not immediately be subjected to a fine-grained analysis of various type aspects. Unless there is some logically sound and intuitively explainable reason to do so. Is there?
 
 (Note that the same questioning applies to the correlation of bf:Work and bf:Content...)
 
@@ -47,23 +52,11 @@ This leads us to wonder how the subclasses of bf:Instance relate to the expected
 
 It seems to us that when given a value for bf:carrier, the value for bf:media can be inferred. Of course, that hinges on the notion of media being a less specific superset of the notion of carrier. As this is the domain of RDA, we can understand that BF is agnostic about such coordination. Still, given the questions about the possible correlation between bf:Instance and bf:Carrier, this seems to be an area where BF can eliminate a bit of redundancy.
 
-## Case: Pressed or Printed?
+## Multiple Types 
 
-There seem to be no appropriate subclass of bf:Instance for LP and CD albums. Unless bf:Print is applicable for more than stuff printed on paper?
+Also, we presume that Bibframe won't generally recommended to use more than one primary type in describing an item? Would we then have to use bf:Instance for a tactile book with printed text instead of using two subclasses – bf:Tactile and bf:Print?
 
-## Electronic as The Carried or The Carrier?
-
-We find the description of Electronic difficult to interpret.  Should it only apply to files, on-line or written on disc? Would files on a CD-R or a DVD-RW then be described as bf:Instance without subclassing?
-
-## Case: Instances of a drawing
-
-Another problem is how to describe drawings done by hand in comparison to drawings made in a computer program.
-
-    <picture> a bf:StillImage .
-    <hand-drawing> a bf:Instance; bf:instanceOf <picture> .
-    <computer-image> a bf:Electronic; bf:instanceOf <picture> .
-
-## Case: Issuance, Serials
+## Mode of Issuance or Typed As Serial
 
 In BF1, bf1:Serial and bf1:Collection were both defined as subclasses of bf1:Instance. In BF2, bf:Collection is not subclassed to anything, and there is no Serial class defined. It seems that a description of a serial resource should use bf:issuance instead, presumably with one of values of RDA mode of issuance (http://www.rdaregistry.info/termList/ModeIssue/)). Like:
 
@@ -72,10 +65,6 @@ In BF1, bf1:Serial and bf1:Collection were both defined as subclasses of bf1:Ins
     bf:issuance rdami:1003; # "serial"
     bf:frequency [ a bf:Frequency; rdfs:label "2 times per year"@en ] .
 ```
-
-## Multiple Types 
-
-Also, we presume that Bibframe won't generally recommended to use more than one primary type in describing an item? Would we then have to use bf:Instance for a tactile book with printed text instead of using two subclasses – bf:Tactile and bf:Print?
 
 ## Class-subclasses and Type-subproperties
 
